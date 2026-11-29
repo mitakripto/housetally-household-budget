@@ -1,4 +1,4 @@
-// app.js — KasRumah router and controls.
+// app.js — HouseTally router and controls.
 // Hash routes (#/, #/budget, #/ledger, #/bills, #/goals, #/insights), a month
 // switcher that re-renders every page, and the working controls: recording
 // an expense, filtering the ledger, marking a bill paid and adding a saving.
@@ -36,7 +36,7 @@ function render() {
   document.querySelectorAll("[data-nav]").forEach((link) => {
     link.classList.toggle("active", link.dataset.nav === name);
   });
-  document.title = `KasRumah — ${monthLabel(state.monthKey)} · ${FAMILY.name}`;
+  document.title = `HouseTally — ${monthLabel(state.monthKey)} · ${FAMILY.name}`;
   wireControls(name, month);
 }
 

@@ -1,4 +1,4 @@
-// views.js — renders every KasRumah page from data.js.
+// views.js — renders every HouseTally page from data.js.
 // One function per page (overview, budget, ledger, bills, goals, insights),
 // each returning the HTML for that route. app.js wires the controls after
 // render, so every button and form drawn here has a handler behind it.
