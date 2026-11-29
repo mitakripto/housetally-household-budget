@@ -24,6 +24,15 @@ import { APP_PATH_MAX_BYTES, DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// KasRumah hand-in note, added for this entry: after the dossier is written we
+// count what was handed in and say so on stdout, so a local run shows at a
+// glance that the whole site (app/, screenshots/, dossier.json) is present.
+function kasRumahHandInSummary(dir: string): string {
+  const appFiles = readdirSync(join(dir, 'app'), { recursive: true }).length;
+  const shotFiles = readdirSync(join(dir, 'screenshots')).filter((name) => !name.startsWith('.')).length;
+  return `KasRumah handed in: ${appFiles} app entries and ${shotFiles} screenshots copied, dossier.json written to ${dir}`;
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -38,6 +47,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(kasRumahHandInSummary(out));
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
