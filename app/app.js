@@ -1,12 +1,12 @@
 // app.js — KasRumah router and controls.
 // Hash routes (#/, #/budget, #/ledger, #/bills, #/goals, #/insights), a month
-// switcher that re-renders every page, and the working controls: recording an
-// expense, filtering the ledger, marking a bill paid and adding a saving.
+// switcher that re-renders every page, and the working controls: recording
+// an expense, filtering the ledger, marking a bill paid and adding a saving.
 // State lives in the imported MONTHS objects, so a change made on one page
 // is visible on every other page in the same visit.
 
 import { FAMILY, MONTHS, MONTH_ORDER, envelopeName } from "./data.js";
-import { monthLabel, rupiah } from "./format.js";
+import { monthLabel, rupiah, signedRupiah } from "./format.js";
 import { billsView, budgetView, goalsView, insightsView, ledgerView, overviewView } from "./views.js";
 
 const state = { monthKey: "2026-11" };
@@ -45,10 +45,10 @@ function wireControls(name, month) {
     button.addEventListener("click", () => {
       const bill = month.bills[Number(button.dataset.payBill)];
       bill.paid = true;
-      bill.how = bill.how + " · lunas hari ini";
+      bill.how = bill.how + " · paid today";
       render();
       const msg = document.getElementById("billMsg");
-      if (msg) msg.textContent = `${bill.name} ditandai lunas (${rupiah(bill.amount)}). Sisa kewajiban bulan ini berkurang.`;
+      if (msg) msg.textContent = `${bill.name} marked paid (${rupiah(bill.amount)}). What the household still owes this cycle just went down.`;
     });
   });
 
@@ -57,7 +57,7 @@ function wireControls(name, month) {
       event.preventDefault();
       const form = new FormData(event.target);
       const amount = Number(form.get("amount"));
-      const payee = String(form.get("payee") || "Pengeluaran baru");
+      const payee = String(form.get("payee") || "New expense");
       const category = String(form.get("category"));
       const date = String(form.get("date"));
       const env = month.envelopes.find((e) => e.id === category);
@@ -66,7 +66,7 @@ function wireControls(name, month) {
         month.transactions.unshift({ date, payee, category, amount: -amount });
         render();
         const msg = document.getElementById("expenseMsg");
-        if (msg) msg.textContent = `Tercatat: ${payee} — ${rupiah(amount)} masuk amplop ${env.name} (sekarang ${rupiah(env.spent)} dari ${rupiah(env.budget)}). Cek juga di Buku Kas.`;
+        if (msg) msg.textContent = `Recorded: ${payee} — ${rupiah(amount)} added to ${env.name} (now ${rupiah(env.spent)} of ${rupiah(env.budget)}). It is in the Ledger too.`;
       }
     });
   }
@@ -82,9 +82,9 @@ function wireControls(name, month) {
         (!q || tx.payee.toLowerCase().includes(q) || envelopeName(month, tx.category).toLowerCase().includes(q)));
       const body = document.getElementById("ledgerBody");
       body.innerHTML = rows.length
-        ? rows.map((tx) => `<tr><td>${tx.date}</td><td>${tx.payee}</td><td>${envelopeName(month, tx.category)}</td><td class="amt ${tx.amount > 0 ? "in" : ""}">${tx.amount > 0 ? "+" : ""}${rupiah(tx.amount)}</td></tr>`).join("")
-        : `<tr><td colspan="4">Tidak ada baris yang cocok — coba kata kunci lain.</td></tr>`;
-      document.getElementById("ledgerMsg").textContent = `${rows.length} dari ${month.transactions.length} baris ditampilkan.`;
+        ? rows.map((tx) => `<tr><td>${tx.date}</td><td>${tx.payee}</td><td>${envelopeName(month, tx.category)}</td><td class="amt ${tx.amount > 0 ? "in" : ""}">${signedRupiah(tx.amount)}</td></tr>`).join("")
+        : `<tr><td colspan="4">No rows match — try another search word.</td></tr>`;
+      document.getElementById("ledgerMsg").textContent = `Showing ${rows.length} of ${month.transactions.length} rows.`;
     });
   }
 
@@ -98,7 +98,7 @@ function wireControls(name, month) {
         goal.saved += amount;
         render();
         const msg = document.getElementById("savingMsg");
-        if (msg) msg.textContent = `Setoran ${rupiah(amount)} masuk ke ${goal.name} — terkumpul sekarang ${rupiah(goal.saved)} dari ${rupiah(goal.target)}.`;
+        if (msg) msg.textContent = `Deposit of ${rupiah(amount)} added to ${goal.name} — now ${rupiah(goal.saved)} saved of ${rupiah(goal.target)}.`;
       }
     });
   }

@@ -1,40 +1,40 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KasRumah — Anggaran Keluarga Hartono</title>
-<meta name="description" content="KasRumah: situs anggaran rumah tangga Keluarga Hartono — amplop anggaran, buku kas, tagihan dan tujuan tabungan, semua bekerja.">
+<title>KasRumah — The Hartono Family Budget</title>
+<meta name="description" content="KasRumah: the Hartono family's household budget site — budget envelopes, a ledger, bills and savings goals, all working.">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#/">
     <span class="brand-mark">K</span>
-    <span class="brand-text">KasRumah<small>Anggaran Keluarga Hartono · Depok</small></span>
+    <span class="brand-text">KasRumah<small>The Hartono Family Budget · Depok</small></span>
   </a>
   <label class="month-picker">
-    <span>Bulan</span>
-    <select id="monthSelect" aria-label="Pilih bulan anggaran"></select>
+    <span>Month</span>
+    <select id="monthSelect" aria-label="Choose the budget month"></select>
   </label>
 </header>
 
-<nav class="mainnav" aria-label="Halaman anggaran">
-  <a href="#/" data-nav="overview">Ringkasan</a>
-  <a href="#/budget" data-nav="budget">Amplop Anggaran</a>
-  <a href="#/ledger" data-nav="ledger">Buku Kas</a>
-  <a href="#/bills" data-nav="bills">Tagihan</a>
-  <a href="#/goals" data-nav="goals">Tujuan Tabungan</a>
-  <a href="#/insights" data-nav="insights">Wawasan</a>
+<nav class="mainnav" aria-label="Budget pages">
+  <a href="#/" data-nav="overview">Overview</a>
+  <a href="#/budget" data-nav="budget">Budget Envelopes</a>
+  <a href="#/ledger" data-nav="ledger">Ledger</a>
+  <a href="#/bills" data-nav="bills">Bills</a>
+  <a href="#/goals" data-nav="goals">Savings Goals</a>
+  <a href="#/insights" data-nav="insights">Insights</a>
 </nav>
 
 <main id="view" class="view"></main>
 
 <footer class="sitefoot">
-  <p><strong>KasRumah</strong> — dibuat untuk satu keluarga: Rizky, Maya, Nadia (9) dan Bima (6), Depok, Jawa Barat.
-  Rekening: BCA 8841 · Mandiri 5520 · GoPay. Aturan gajian kami: kontrakan dibayar, tabungan ditransfer, baru belanja.
-  Semua angka di situs ini adalah angka keluarga kami bulan ini —
-  tidak ada halaman kosong, tidak ada tombol pajangan: catat pengeluaran, bayar tagihan dan tambah tabungan, semua halaman ikut berubah.</p>
+  <p><strong>KasRumah</strong> — made for one family: Rizky, Maya, Nadia (9) and Bima (6), Depok, West Java.
+  Accounts: BCA 8841 · Mandiri 5520 · GoPay. Our payday rule: rent is paid, savings are transferred, then we spend.
+  Every figure on this site is our family's real figure for the month, in Indonesian rupiah (Rp) —
+  there are no empty pages and no decorative buttons: record spending, pay a bill, add a deposit, and every page changes.</p>
 </footer>
 
 <script type="module" src="./app.js"></script>
